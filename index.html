@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的日常账本 · SGD</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#182230;--muted:#718096;--line:#e8edf3;--blue:#315efb;--blue2:#edf2ff;--green:#138a62;--red:#d94b58;--amber:#b7791f;--shadow:0 8px 28px rgba(26,39,68,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{font-size:22px;font-weight:750;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:650;cursor:pointer;font-size:13px}.btn.secondary,button.secondary{background:#eef1f6;color:#344054}.btn.ghost,button.ghost{background:white;color:#344054;border:1px solid var(--line)}button.danger{background:#fff0f1;color:var(--red)}button:hover{filter:brightness(.97)}
+.monthbar{display:flex;align-items:center;gap:12px;margin:18px 0}.monthbar input{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;font:inherit}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.metric{padding:18px}.metric .label{color:var(--muted);font-size:12px}.metric .value{font-size:25px;font-weight:760;margin:7px 0 2px;letter-spacing:-.5px}.metric .sub{font-size:12px;color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}
+.progress{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:var(--blue);width:0%;border-radius:99px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:22px 0 18px;overflow:auto}.tab{padding:11px 14px;color:var(--muted);white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;font-weight:650}.tab.active{color:var(--blue);border-color:var(--blue)}
+.layout{display:grid;grid-template-columns: minmax(0,1.25fr) minmax(290px,.75fr);gap:16px}.panel{padding:20px}.panel h2{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}.field textarea{min-height:68px;resize:vertical}.radioLine{display:flex;gap:14px;flex-wrap:wrap}.radioLine label{font-size:13px;color:var(--ink);font-weight:500}.hint{font-size:12px;color:var(--muted);margin-top:8px}.preview{padding:11px 12px;border-radius:10px;background:var(--blue2);font-size:13px;margin-top:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:570px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:650;font-size:11px}td.amount{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}.empty{text-align:center;color:var(--muted);padding:28px 10px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.pill{font-size:11px;padding:4px 8px;border-radius:99px;background:#f0f3f8;color:#526174}.hidden{display:none!important}.summarylist{display:grid;gap:9px}.sumrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding-bottom:8px;border-bottom:1px solid var(--line)}.chartlist{display:grid;gap:12px;margin:12px 0 16px}.chartrow{display:grid;grid-template-columns:minmax(112px,1.1fr) 2fr auto;gap:10px;align-items:center;font-size:12px}.chartlabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.charttrack{height:10px;background:#edf0f5;border-radius:99px;overflow:hidden}.chartbar{height:100%;background:var(--blue);border-radius:99px;min-width:2px}.chartvalue{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}.chartempty{font-size:12px;color:var(--muted);padding:10px 0}.donutWrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:14px 0}.donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;flex:0 0 170px;position:relative}.donut:after{content:"";position:absolute;width:104px;height:104px;border-radius:50%;background:#fff}.donutCenter{z-index:1;text-align:center;font-weight:750;font-size:16px}.donutCenter small{display:block;color:var(--muted);font-size:10px;font-weight:500}.legend{display:grid;gap:7px;flex:1;min-width:180px}.legendrow{display:flex;justify-content:space-between;gap:12px;font-size:12px}.legendname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pace{padding:13px;border-radius:11px;background:var(--blue2);margin-top:12px;font-size:13px}.pace strong{font-size:16px}.note{background:#fff9e9;border:1px solid #f6e7bd;color:#77551b;padding:12px;border-radius:11px;font-size:12px;margin-top:14px}.footer{color:var(--muted);font-size:11px;text-align:center;margin-top:25px}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.wrap{padding:18px 13px 40px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button{flex:1}}
+@media(max-width:420px){.cards{gap:9px}.metric{padding:13px}.metric .value{font-size:21px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">我的日常账本 <small>PERSONAL BUDGET · SHARED EXPENSES · SGD</small></div>
+    <div class="actions">
+      <button class="secondary" id="exportBtn">导出备份</button>
+      <button class="ghost" id="importBtn">导入账本</button>
+      <input id="importFile" type="file" accept=".json,application/json" class="hidden">
+    </div>
+  </header>
+
+  <div class="monthbar">
+    <strong>统计月份</strong>
+    <input type="month" id="month">
+    <span class="muted" style="font-size:12px">所有金额均为 SGD</span>
+  </div>
+
+  <section class="cards">
+    <div class="card metric"><div class="label">个人总支出 / 月度预算</div><div class="value" id="personalTotal">S$0.00</div><div class="sub" id="budgetSub">预算 S$3,500 · 剩余 S$3,500</div><div class="progress"><span id="budgetBar"></span></div></div>
+    <div class="card metric"><div class="label">共同开销实际总额</div><div class="value" id="sharedTotal">S$0.00</div><div class="sub">记录共同支出的全额</div></div>
+    <div class="card metric"><div class="label">共同开销你的承担份额</div><div class="value" id="sharedShare">S$0.00</div><div class="sub">默认支出比例，可逐笔调整</div></div>
+    <div class="card metric"><div class="label">固定支出（已计入预算）</div><div class="value" id="fixedPersonal">S$1,900.00</div><div class="sub">房租、水电网及保险</div></div>
+    <div class="card metric"><div class="label">剩余个人预算</div><div class="value" id="remainingBudget">S$3,500.00</div><div class="sub" id="remainingSub">本月可用余额</div></div>
+    <div class="card metric"><div class="label">每日消费进度</div><div class="value" id="paceStatus">正常</div><div class="sub" id="paceSub">按月度预算平均分配</div></div>
+  </section>
+
+  <nav class="tabs">
+    <div class="tab active" data-tab="add">记一笔</div>
+    <div class="tab" data-tab="personal">个人预算账</div>
+    <div class="tab" data-tab="shared">共同开销账</div>
+    <div class="tab" data-tab="report">月度汇总</div>
+    <div class="tab" data-tab="settings">预算设置</div>
+  </nav>
+
+  <section id="tab-add">
+    <div class="layout">
+      <div class="panel">
+        <h2>新增消费</h2>
+        <form id="entryForm">
+          <div class="formgrid">
+            <div class="field"><label>消费日期</label><input type="date" id="date" required></div>
+            <div class="field"><label>金额（SGD）</label><input type="number" id="amount" min="0.01" step="0.01" placeholder="例如 10.00" required></div>
+            <div class="field"><label>消费类别</label><select id="category"></select></div>
+            <div class="field"><label>消费说明</label><input id="memo" placeholder="例如 FairPrice 买菜"></div>
+            <div class="field full"><label>账目类型</label>
+              <div class="radioLine">
+                <label><input type="radio" name="kind" value="personal" checked> 个人消费（全额计入预算）</label>
+                <label><input type="radio" name="kind" value="shared"> 共同消费（按承担比例计入预算）</label>
+              </div>
+            </div>
+            <div class="field"><label>付款人</label><select id="payer"><option value="me">我</option><option value="partner">另一半</option></select></div>
+            <div class="field" id="shareField"><label>你的承担比例（仅共同消费适用）</label><select id="share"><option value="0.5">50%（均摊）</option><option value="1">100%（我承担）</option><option value="0">0%（对方承担）</option><option value="custom">自定义比例</option></select></div>
+            <div class="field hidden" id="customShareWrap"><label>你的承担比例（%）</label><input type="number" id="customShare" min="0" max="100" value="50"></div>
+          </div>
+          <div class="preview" id="preview">个人预算计入：S$0.00 · 共同账记录：S$0.00</div>
+          <p class="hint">提示：个人消费全额计入个人预算；共同消费在共同账记录全额，同时按你的承担比例计入个人预算。固定支出也会计入个人预算。</p>
+          <div style="display:flex;gap:8px;margin-top:15px"><button type="submit">保存这笔消费</button><button type="reset" class="secondary">清空</button></div>
+        </form>
+      </div>
+      <aside class="panel">
+        <h2>你的记账规则</h2>
+        <div class="summarylist">
+          <div class="sumrow"><span>个人月度总预算（含固定支出）</span><strong id="settingBudgetLabel">S$3,500/月</strong></div>
+          <div class="sumrow"><span>房租（你的份额）</span><strong>S$1,600/月</strong></div>
+          <div class="sumrow"><span>水电网（你的份额）</span><strong>S$100/月</strong></div>
+          <div class="sumrow"><span>个人保险</span><strong>S$200/月</strong></div>
+        </div>
+        <div class="note">固定支出和可变消费都计入 S$3,500 个人月度总预算。房租、水电网在共同账记录全额，同时按你的承担比例计入个人预算；个人保险全额计入个人预算。</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-personal" class="hidden">
+    <div class="panel">
+      <div class="sectionhead"><h2>个人预算账</h2><span class="pill">统计个人消费及共同消费的个人承担额，含固定支出</span></div>
+      <div class="tablewrap"><table><thead><tr><th>日期</th><th>类别</th><th>说明</th><th>个人预算计入</th><th></th></tr></thead><tbody id="personalRows"></tbody></table></div>
+    </div>
+  </section>
+  <section id="tab-shared" class="hidden">
+    <div class="panel">
+      <div class="sectionhead"><h2>两人共同开销账</h2><span class="pill">记录实际总额</span></div>
+      <div class="tablewrap"><table><thead><tr><th>日期</th><th>类别</th><th>说明</th><th>实际总额</th><th>你的份额</th><th>付款人</th><th></th></tr></thead><tbody id="sharedRows"></tbody></table></div>
+    </div>
+  </section>
+  <section id="tab-report" class="hidden">
+    <div class="layout">
+      <div class="panel"><h2>本月个人预算分析</h2><h3 style="font-size:13px;margin:10px 0 6px">消费类别占比</h3><div id="personalDonut" class="donutWrap"></div><div class="chartlist" id="personalChart"></div><div class="summarylist" id="personalBreakdown"></div><div class="note" id="budgetNote"></div></div>
+      <div class="panel"><h2>本月共同开销分析</h2><h3 style="font-size:13px;margin:10px 0 6px">共同消费类别占比</h3><div id="sharedDonut" class="donutWrap"></div><div class="chartlist" id="sharedChart"></div><div class="summarylist" id="sharedBreakdown"></div><div class="note" id="settlement"></div></div>
+    </div>
+  </section>
+  <section id="tab-settings" class="hidden">
+    <div class="panel" style="max-width:600px">
+      <h2>预算与固定支出设置</h2>
+      <div class="formgrid">
+        <div class="field full"><label>个人每月总预算（SGD，包含固定支出）</label><input type="number" id="budgetInput" min="0" step="1" value="3500"></div>
+        <div class="field"><label>房租总额/月</label><input type="number" id="rentInput" value="3200" step=".01"></div>
+        <div class="field"><label>水电网总额/月</label><input type="number" id="utilitiesInput" value="200" step=".01"></div>
+        <div class="field"><label>个人保险/月</label><input type="number" id="insuranceInput" value="200" step=".01"></div>
+        <div class="field"><label>共同支出默认支出比例（%）</label><input type="number" id="defaultShareInput" value="50" min="0" max="100"></div>
+      </div>
+      <p class="hint">固定支出会自动计入个人月度总预算。修改固定支出金额后，只影响未来月份自动生成的固定账目；已保存的历史记录不会被改写。</p>
+      <button type="button" id="saveSettings" style="margin-top:14px">保存设置</button><span id="saveStatus" class="hint" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+  <div class="footer">数据默认保存在当前浏览器此设备的本地存储中。请定期导出 JSON 备份，换设备或清理浏览器前先备份。</div>
+</div>
+<script>
+const KEY='rex_personal_ledger_v1';
+const categoryList=[
+ ['🏠','住房','Housing'],['🛡️','保险','Insurance'],['🍽️','餐饮','Food & Dining'],['🛒','日常采购','Groceries'],['🚗','交通','Transportation'],['🎮','娱乐','Entertainment'],['🛍️','购物','Shopping'],['🏥','医疗健康','Health'],['🏋️','运动健身','Fitness'],['🧴','个人护理','Personal Care'],['✈️','旅游','Travel'],['🎁','社交人情','Social & Gifts'],['📱','订阅服务','Subscriptions'],['🧾','税务','Tax'],['📦','其他','Others']
+];
+const categoryLabels=categoryList.map(x=>`${x[0]} ${x[1]} ${x[2]}`);
+const categoryMap={'房租':'🏠 住房 Housing','水电网':'🏠 住房 Housing','个人保险':'🛡️ 保险 Insurance','午餐':'🍽️ 餐饮 Food & Dining','两人外食':'🍽️ 餐饮 Food & Dining','超市买菜':'🛒 日常采购 Groceries','交通':'🚗 交通 Transportation','奶茶咖啡':'🍽️ 餐饮 Food & Dining','个人购物':'🛍️ 购物 Shopping','共同购物':'🛍️ 购物 Shopping','健身娱乐':'🏋️ 运动健身 Fitness','共同娱乐':'🎮 娱乐 Entertainment','其他个人消费':'📦 其他 Others','其他共同消费':'📦 其他 Others','其他固定共同支出':'🏠 住房 Housing','其他个人固定支出':'🛡️ 保险 Insurance'};
+let state=load();
+function load(){
+ let fallback={entries:[],settings:{budget:3500,rent:3200,utilities:200,insurance:200,share:50},schemaVersion:2};
+ try{let d=JSON.parse(localStorage.getItem(KEY));if(!d||!Array.isArray(d.entries))return fallback;d.settings={...fallback.settings,...(d.settings||{})};
+  if((d.schemaVersion||1)<2){d.entries=d.entries.map(e=>{let x={...e};if(x.kind==='fixedshared')x.kind='shared';if(x.kind==='fixedpersonal')x.kind='personal';if(String(x.id||'').startsWith('auto-'))x.fixed=true;x.category=categoryMap[x.category]||x.category;if(!categoryLabels.includes(x.category))x.category='📦 其他 Others';return x});d.settings.budget=3500;d.schemaVersion=2;}
+  d.entries=d.entries.map(e=>({...e,payer:e.payer==='joint'?'partner':(e.payer==='partner'?'partner':'me'),share:e.kind==='personal'?1:(Number.isFinite(Number(e.share))?Number(e.share):0.5)}));return d;
+ }catch(e){return fallback}
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render();return true}catch(err){console.error('Ledger save failed:',err);alert('保存失败：浏览器可能禁止了本地存储。请使用 Safari 正常模式打开网页，并检查是否开启了阻止网站数据存储的设置。');return false}}
+function money(n){return 'S$'+Number(n||0).toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function localISODate(){const d=new Date();const y=d.getFullYear();const m=String(d.getMonth()+1).padStart(2,'0');const day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
+function currentMonth(){return document.getElementById('month').value}
+function monthEntries(){return state.entries.filter(x=>x.date&&x.date.slice(0,7)===currentMonth())}
+function kind(){return document.querySelector('input[name="kind"]:checked').value}
+function sharePct(){let v=document.getElementById('share').value;return v==='custom'?Math.max(0,Math.min(100,Number(document.getElementById('customShare').value)||0))/100:Number(v)}
+function setCategories(){let sel=document.getElementById('category'),old=sel.value;sel.innerHTML=categoryList.map(x=>`<option value="${x[0]} ${x[1]} ${x[2]}">${x[0]} ${x[1]} · ${x[2]}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old}
+function personalAmount(e){return e.kind==='personal'?Number(e.amount):Number(e.amount)*Number(e.share||0)}
+function calcPreview(){let a=Number(document.getElementById('amount').value)||0,k=kind(),s=k==='personal'?1:sharePct(),personal=k==='personal'?a:a*s,shared=k==='shared'?a:0;document.getElementById('preview').textContent=k==='personal'?`个人预算计入：${money(a)} · 个人消费按 100% 计入`:`个人预算计入：${money(personal)} · 共同账记录：${money(shared)} · 你的共同承担：${money(shared*s)}`;document.getElementById('shareField').classList.toggle('hidden',k==='personal');document.getElementById('customShareWrap').classList.toggle('hidden',k==='personal'||document.getElementById('share').value!=='custom')}
+function addFixedForMonth(){
+ const m=currentMonth();if(!m)return;
+ const share=Number(state.settings.share??50)/100;
+ const defaults=[
+  {date:m+'-01',amount:Number(state.settings.rent),category:'🏠 住房 Housing',memo:'每月固定房租',kind:'shared',share,payer:'me',id:'auto-rent-'+m,fixed:true},
+  {date:m+'-01',amount:Number(state.settings.utilities),category:'🏠 住房 Housing',memo:'每月固定水电网',kind:'shared',share,payer:'me',id:'auto-utilities-'+m,fixed:true},
+  {date:m+'-01',amount:Number(state.settings.insurance),category:'🛡️ 保险 Insurance',memo:'每月个人保险',kind:'personal',share:1,payer:'me',id:'auto-insurance-'+m,fixed:true}
+ ];
+ let changed=false;defaults.forEach(x=>{if(!state.entries.some(e=>e.id===x.id)){state.entries.push(x);changed=true}});if(changed)localStorage.setItem(KEY,JSON.stringify(state));
+}
+function renderDonut(targetId, rows, total){
+ const el=document.getElementById(targetId);if(!rows.length||total<=0){el.innerHTML='<div class="chartempty">暂无消费数据</div>';return}
+ const colors=['#315efb','#13a078','#f59e0b','#e45b76','#8b5cf6','#0891b2','#84a31a','#d97706','#64748b','#ec4899','#0d9488','#a855f7','#2563eb','#ca8a04','#64748b'];
+ let cursor=0;const stops=rows.map(([k,v],i)=>{const start=cursor;cursor+=v/total*100;return `${colors[i%colors.length]} ${start}% ${cursor}%`}).join(',');
+ el.innerHTML=`<div class="donut" style="background:conic-gradient(${stops})"><div class="donutCenter">${money(total)}<small>合计 SGD</small></div></div><div class="legend">${rows.map(([k,v],i)=>`<div class="legendrow"><span class="legendname">${colors[i%colors.length]?'●':''} ${esc(k)}</span><strong>${Math.round(v/total*100)}% · ${money(v)}</strong></div>`).join('')}</div>`;
+}
+function render(){
+ let es=monthEntries(),budget=Number(state.settings.budget),personal=es.reduce((sum,e)=>sum+personalAmount(e),0),shared=es.filter(e=>e.kind==='shared'),sharedTotal=shared.reduce((sum,e)=>sum+Number(e.amount),0),sharedShare=shared.reduce((sum,e)=>sum+Number(e.amount)*Number(e.share||0),0),fixed=es.filter(e=>e.fixed).reduce((sum,e)=>sum+personalAmount(e),0);
+ document.getElementById('personalTotal').textContent=money(personal);document.getElementById('budgetSub').textContent=`总预算 ${money(budget)} · ${personal>budget?'超出 '+money(personal-budget):'剩余 '+money(budget-personal)} · 固定支出 ${money(fixed)}`;document.getElementById('budgetBar').style.width=Math.min(100,budget?personal/budget*100:0)+'%';document.getElementById('budgetBar').style.background=personal>budget?'var(--red)':'var(--blue)';
+ document.getElementById('sharedTotal').textContent=money(sharedTotal);document.getElementById('sharedShare').textContent=money(sharedShare);document.getElementById('fixedPersonal').textContent=money(fixed);
+ const remaining=budget-personal;document.getElementById('remainingBudget').textContent=money(Math.max(0,remaining));document.getElementById('remainingSub').textContent=remaining<0?'已超预算 '+money(-remaining):'预算余额';
+ const [yy,mm]=currentMonth().split('-').map(Number),days=new Date(yy,mm,0).getDate(),today=new Date(),isCurrent=yy===today.getFullYear()&&mm===today.getMonth()+1,isPast=new Date(yy,mm,0)<new Date(today.getFullYear(),today.getMonth(),1),elapsed=isCurrent?today.getDate():(isPast?days:0),variableBudget=Math.max(0,budget-fixed),variableSpent=Math.max(0,personal-fixed),expected=days?variableBudget*elapsed/days:0;const paceDiff=variableSpent-expected;document.getElementById('paceStatus').textContent=elapsed===0?'待开始':(paceDiff>1?'高于平均':(paceDiff< -1?'低于平均':'符合平均'));document.getElementById('paceStatus').className='value '+(elapsed&&paceDiff>1?'red':'green');document.getElementById('paceSub').textContent=elapsed?`可变预算 ${money(variableBudget)} · 已过 ${elapsed}/${days} 天 · 应用进度 ${money(expected)} · 实际可变消费 ${money(variableSpent)}`:'所选月份尚未开始';
+ const pRows=es.slice().sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('personalRows').innerHTML=pRows.length?pRows.map(e=>`<tr><td>${e.date}</td><td>${esc(e.category)}</td><td>${esc(e.memo)}${e.fixed?' <span class="pill">固定</span>':''}</td><td class="amount">${money(personalAmount(e))}</td><td><button class="danger" onclick="delEntry('${e.id}')">删除</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">本月还没有消费记录</td></tr>';
+ document.getElementById('sharedRows').innerHTML=shared.length?shared.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td>${e.date}</td><td>${esc(e.category)}</td><td>${esc(e.memo)}${e.fixed?' <span class="pill">固定</span>':''}</td><td class="amount">${money(e.amount)}</td><td class="amount">${money(e.amount*e.share)}</td><td>${e.payer==='partner'?'另一半':'我'}</td><td><button class="danger" onclick="delEntry('${e.id}')">删除</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">本月还没有共同开销记录</td></tr>';
+ const pCats={};pRows.forEach(e=>{pCats[e.category]=(pCats[e.category]||0)+personalAmount(e)});const pSorted=Object.entries(pCats).sort((a,b)=>b[1]-a[1]),pMax=Math.max(0,...pSorted.map(x=>x[1]));renderDonut('personalDonut',pSorted,personal);document.getElementById('personalChart').innerHTML=pSorted.length?pSorted.map(([k,v])=>`<div class="chartrow"><span class="chartlabel">${esc(k)}</span><div class="charttrack"><div class="chartbar" style="width:${pMax?Math.max(1,v/pMax*100):0}%"></div></div><strong class="chartvalue">${money(v)}</strong></div>`).join(''):'<div class="chartempty">暂无消费数据</div>';document.getElementById('personalBreakdown').innerHTML=pSorted.length?pSorted.map(([k,v])=>`<div class="sumrow"><span>${esc(k)}</span><strong>${money(v)} · ${personal?Math.round(v/personal*100):0}%</strong></div>`).join(''):'<div class="empty">暂无数据</div>';
+ const sCats={};shared.forEach(e=>{sCats[e.category]=(sCats[e.category]||0)+e.amount});const sSorted=Object.entries(sCats).sort((a,b)=>b[1]-a[1]),sMax=Math.max(0,...sSorted.map(x=>x[1]));renderDonut('sharedDonut',sSorted,sharedTotal);document.getElementById('sharedChart').innerHTML=sSorted.length?sSorted.map(([k,v])=>`<div class="chartrow"><span class="chartlabel">${esc(k)}</span><div class="charttrack"><div class="chartbar" style="width:${sMax?Math.max(1,v/sMax*100):0}%"></div></div><strong class="chartvalue">${money(v)}</strong></div>`).join(''):'<div class="chartempty">暂无共同消费数据</div>';document.getElementById('sharedBreakdown').innerHTML=sSorted.length?sSorted.map(([k,v])=>`<div class="sumrow"><span>${esc(k)}</span><strong>${money(v)}</strong></div>`).join(''):'<div class="empty">暂无数据</div>';
+ document.getElementById('budgetNote').textContent=`本月个人总支出（含固定支出）${money(personal)} / ${money(budget)}。固定支出 ${money(fixed)}；可变消费 ${money(personal-fixed)}。${personal>budget?'已超过预算 '+money(personal-budget):'剩余预算 '+money(budget-personal)}。扣除固定支出后的可变预算为 ${money(variableBudget)}，每日平均可变消费额度约 ${money(variableBudget/days)}；截至今天应支出约 ${money(expected)}，实际可变消费 ${money(variableSpent)}，${paceDiff>1?'高于':(paceDiff< -1?'低于':'符合')}平均进度 ${money(Math.abs(paceDiff))}。`;
+ const mePaid=shared.filter(e=>e.payer==='me').reduce((sum,e)=>sum+Number(e.amount),0),myOwe=shared.reduce((sum,e)=>sum+Number(e.amount)*Number(e.share||0),0),net=mePaid-myOwe;
+ document.getElementById('settlement').textContent=`共同开销实际总额 ${money(sharedTotal)}；你的应承担份额 ${money(myOwe)}。按已记录付款人估算：${net>=0?'另一半应补给你 ':'你应补给另一半 '}${money(Math.abs(net))}（仅在付款人记录完整时成立）。`;
+ document.getElementById('settingBudgetLabel').textContent=money(budget)+'/月';
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function delEntry(id){if(confirm('确定删除这笔记录？')){state.entries=state.entries.filter(e=>e.id!==id);persist()}}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');['add','personal','shared','report','settings'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t.dataset.tab));render()}));
+document.querySelectorAll('input[name="kind"]').forEach(x=>x.addEventListener('change',calcPreview));
+['amount','share','customShare'].forEach(id=>document.getElementById(id).addEventListener('input',calcPreview));document.getElementById('share').addEventListener('change',calcPreview);
+document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();try{const k=kind(),a=Number(document.getElementById('amount').value),date=document.getElementById('date').value,s=k==='personal'?1:sharePct();if(!date){alert('请选择有效的消费日期。');return}if(!Number.isFinite(a)||a<=0){alert('请输入大于 0 的有效金额。');return}const entry={id:'e'+Date.now()+Math.random().toString(16).slice(2,6),date,amount:a,category:document.getElementById('category').value,memo:document.getElementById('memo').value,kind:k,share:s,payer:document.getElementById('payer').value,fixed:false};state.entries.push(entry);if(!persist()){state.entries.pop();return}e.target.reset();document.getElementById('date').value=localISODate();setCategories();calcPreview();alert('已保存这笔消费！')}catch(err){console.error('Add expense failed:',err);alert('保存时发生错误：'+(err&&err.message?err.message:'未知错误')+'。请截图发给我。')}});
+document.getElementById('month').addEventListener('change',()=>{addFixedForMonth();render()});
+document.getElementById('saveSettings').addEventListener('click',()=>{const status=document.getElementById('saveStatus');try{const values={budget:Number(document.getElementById('budgetInput').value),rent:Number(document.getElementById('rentInput').value),utilities:Number(document.getElementById('utilitiesInput').value),insurance:Number(document.getElementById('insuranceInput').value),share:Number(document.getElementById('defaultShareInput').value)};if(Object.values(values).some(v=>!Number.isFinite(v)||v<0)||values.budget<=0||values.share>100){alert('请检查输入：预算必须大于 0，金额不能为负数，承担比例需在 0–100 之间。');return}state.settings=values;if(!persist())return;status.textContent='✓ 设置已保存';status.style.color='var(--green)';setTimeout(()=>{status.textContent=''},4000)}catch(err){console.error(err);status.textContent='保存失败，请重试';status.style.color='var(--red)';alert('设置保存失败，请刷新页面后重试。')}});
+document.getElementById('exportBtn').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='我的日常账本备份_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)});
+document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.entries)||!d.settings)throw Error();if(!confirm('导入会替换当前浏览器中的账本数据，建议先导出备份。继续吗？'))return;state=d;state.entries=state.entries.map(x=>({...x,kind:x.kind==='fixedshared'?'shared':x.kind==='fixedpersonal'?'personal':x.kind,category:categoryMap[x.category]||x.category,fixed:x.fixed||String(x.id||'').startsWith('auto-')}));state.schemaVersion=2;persist();alert('账本导入成功')}catch(err){alert('文件格式不正确，无法导入')}e.target.value=''});
+const now=new Date();document.getElementById('month').value=now.toLocaleDateString('en-CA').slice(0,7);document.getElementById('date').value=now.toLocaleDateString('en-CA');
+if(!localStorage.getItem(KEY)){localStorage.setItem(KEY,JSON.stringify(state))}else{state.schemaVersion=2;localStorage.setItem(KEY,JSON.stringify(state))}
+document.getElementById('budgetInput').value=state.settings.budget;document.getElementById('rentInput').value=state.settings.rent;document.getElementById('utilitiesInput').value=state.settings.utilities;document.getElementById('insuranceInput').value=state.settings.insurance;document.getElementById('defaultShareInput').value=state.settings.share;
+setCategories();addFixedForMonth();calcPreview();render();
+</script>
+</body></html>
