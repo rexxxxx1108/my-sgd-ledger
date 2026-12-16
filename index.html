@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#315efb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My Ledger"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAD50lEQVR4nO3dzVEUURSG4TuWCbCmXLIjA5csiMEAzMKlWRiAMRCAGZCBRRy46rJFKJmZlj7nu88TQXPOy52ePzhcXN08Dgjxbu8LgC0JmiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJsr7vS9gaw/3d3tfQjuX17d7X8JmDgl/rFHE2+ked9ugRfz/dYy75T20mN9Gxzm3OqE7DjhFl9O6zQkt5n11mX+LoLsMM12HPZQPusMQZ1J9H6WDrj68WVXeS9mgKw+NuvspGzScomTQVX/7+VPFPZULuuKQeFm1fZULGs4haKKUCrrawxevU2lvpYKGcwmaKGWCrvSwxfGq7K9M0LCFuO8UdvncbiVVTtctRJ3QYj5N0txigk5ayh5S5hcRdMoy9pYwx/ZBJyyhku7zbB80rAmaKIImiqCJImiiCJoo7YNOetu2gu7zbB/0GP2XUEXCHCOCHiNjGXtKmV9M0GPkLOWtJc0t7uOjScvheFEnNAiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKFEfH/34+XHvS2jrx7fD3pewiYighXy+ZYbdw3bLQZT2QTudt9V9nu2DhjVBE6V90N2fxFTTfZ7tg4a1iJftllOl+xOaPXU/mRcRQS9SlsLp3HIQRdBEETRRBE0UQRNF0EQRNFEETZSoN1ZmeqfQm0jPiwh6ppAXKd8w2ZpbDqK0D3rG03lt9p//qfZBw5qgidI+6NmfFM3+8z/VPmhYi3jZbsZvrDiZnxcR9MKScctBFEETRdBEETRRBE0UQRNF0EQRNFGi3lj58P3L3pdQzs9PX/e+hDcVEbSQX7bMZpaw3XIQpX3QTufXmWVO7YOGNUETpX3QszzZOdcsc2ofNKxFvGy3nD6zPPE5xiwn8yIi6MVsy+NvbjmIImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKGWCvry+3fsSOEOV/ZUJGrYgaKKUCrrKwxbHqbS3UkHDuQRNlHJBV3r44t+q7atc0GPUGxLPq7inkkHDqcoGXfG3n9+q7qds0GPUHdrsKu+ldNBj1B7ejKrvo3zQY9Qf4iw67KFF0GP0GGayLvM/XFzdtPuP7w/3d3tfwjS6hLxoc0KvdRtyVx3n3PKEfsqJvZ2OEa9FBL0m7uN1j3gtLmjm1vIeGl4iaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKL8An6TtjMDyNq6AAAAAElFTkSuQmCC"><link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAD50lEQVR4nO3dzVEUURSG4TuWCbCmXLIjA5csiMEAzMKlWRiAMRCAGZCBRRy46rJFKJmZlj7nu88TQXPOy52ePzhcXN08Dgjxbu8LgC0JmiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJsr7vS9gaw/3d3tfQjuX17d7X8JmDgl/rFHE2+ked9ugRfz/dYy75T20mN9Gxzm3OqE7DjhFl9O6zQkt5n11mX+LoLsMM12HPZQPusMQZ1J9H6WDrj68WVXeS9mgKw+NuvspGzScomTQVX/7+VPFPZULuuKQeFm1fZULGs4haKKUCrrawxevU2lvpYKGcwmaKGWCrvSwxfGq7K9M0LCFuO8UdvncbiVVTtctRJ3QYj5N0txigk5ayh5S5hcRdMoy9pYwx/ZBJyyhku7zbB80rAmaKIImiqCJImiiCJoo7YNOetu2gu7zbB/0GP2XUEXCHCOCHiNjGXtKmV9M0GPkLOWtJc0t7uOjScvheFEnNAiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKFEfH/34+XHvS2jrx7fD3pewiYighXy+ZYbdw3bLQZT2QTudt9V9nu2DhjVBE6V90N2fxFTTfZ7tg4a1iJftllOl+xOaPXU/mRcRQS9SlsLp3HIQRdBEETRRBE0UQRNF0EQRNFEETZSoN1ZmeqfQm0jPiwh6ppAXKd8w2ZpbDqK0D3rG03lt9p//qfZBw5qgidI+6NmfFM3+8z/VPmhYi3jZbsZvrDiZnxcR9MKScctBFEETRdBEETRRBE0UQRNF0EQRNFGi3lj58P3L3pdQzs9PX/e+hDcVEbSQX7bMZpaw3XIQpX3QTufXmWVO7YOGNUETpX3QszzZOdcsc2ofNKxFvGy3nD6zPPE5xiwn8yIi6MVsy+NvbjmIImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKGWCvry+3fsSOEOV/ZUJGrYgaKKUCrrKwxbHqbS3UkHDuQRNlHJBV3r44t+q7atc0GPUGxLPq7inkkHDqcoGXfG3n9+q7qds0GPUHdrsKu+ldNBj1B7ejKrvo3zQY9Qf4iw67KFF0GP0GGayLvM/XFzdtPuP7w/3d3tfwjS6hLxoc0KvdRtyVx3n3PKEfsqJvZ2OEa9FBL0m7uN1j3gtLmjm1vIeGl4iaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKL8An6TtjMDyNq6AAAAAElFTkSuQmCC">
+<title>My Ledger · SGD</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#182230;--muted:#718096;--line:#e8edf3;--blue:#315efb;--blue2:#edf2ff;--green:#138a62;--red:#d94b58;--amber:#b7791f;--shadow:0 8px 28px rgba(26,39,68,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{font-size:22px;font-weight:750;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:650;cursor:pointer;font-size:13px}.btn.secondary,button.secondary{background:#eef1f6;color:#344054}.btn.ghost,button.ghost{background:white;color:#344054;border:1px solid var(--line)}button.danger{background:#fff0f1;color:var(--red)}button:hover{filter:brightness(.97)}
+.monthbar{display:flex;align-items:center;gap:12px;margin:18px 0}.monthbar input{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;font:inherit}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}.dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-cards .metric{min-height:142px}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.metric{padding:18px}.metric .label{color:var(--muted);font-size:12px}.metric .value{font-size:25px;font-weight:760;margin:7px 0 2px;letter-spacing:-.5px}.metric .sub{font-size:12px;color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}
+.progress{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:var(--blue);width:0%;border-radius:99px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:22px 0 18px;overflow:auto}.tab{padding:11px 14px;color:var(--muted);white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;font-weight:650}.tab.active{color:var(--blue);border-color:var(--blue)}
+.layout{display:grid;grid-template-columns: minmax(0,1.25fr) minmax(290px,.75fr);gap:16px}.panel{padding:20px}.panel h2{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}.field textarea{min-height:68px;resize:vertical}.radioLine{display:flex;gap:14px;flex-wrap:wrap}.radioLine label{font-size:13px;color:var(--ink);font-weight:500}.hint{font-size:12px;color:var(--muted);margin-top:8px}.preview{padding:11px 12px;border-radius:10px;background:var(--blue2);font-size:13px;margin-top:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:570px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:650;font-size:11px}td.amount{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}.empty{text-align:center;color:var(--muted);padding:28px 10px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.pill{font-size:11px;padding:4px 8px;border-radius:99px;background:#f0f3f8;color:#526174}.hidden{display:none!important}.summarylist{display:grid;gap:9px}.sumrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding-bottom:8px;border-bottom:1px solid var(--line)}.chartlist{display:grid;gap:12px;margin:12px 0 16px}.chartrow{display:grid;grid-template-columns:minmax(112px,1.1fr) 2fr auto;gap:10px;align-items:center;font-size:12px}.chartlabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.charttrack{height:10px;background:#edf0f5;border-radius:99px;overflow:hidden}.chartbar{height:100%;background:linear-gradient(90deg,#315efb,#5c82ff);border-radius:99px;min-width:2px}.chartvalue{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}.chartempty{font-size:12px;color:var(--muted);padding:10px 0}.donutWrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:14px 0}.donut{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;flex:0 0 170px;position:relative}.donut:after{content:"";position:absolute;width:116px;height:116px;border-radius:50%;background:#fff}.donutCenter{z-index:1;text-align:center;font-weight:750;font-size:16px}.donutCenter small{display:block;color:var(--muted);font-size:10px;font-weight:500}.legend{display:grid;gap:7px;flex:1;min-width:180px}.legendrow{display:flex;justify-content:space-between;gap:12px;font-size:12px}.legendname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pace{padding:13px;border-radius:11px;background:var(--blue2);margin-top:12px;font-size:13px}.pace strong{font-size:16px}.note{background:#fff9e9;border:1px solid #f6e7bd;color:#77551b;padding:12px;border-radius:11px;font-size:12px;margin-top:14px}.trend-panel{margin-top:16px}.trend-chart{width:100%;min-height:260px;overflow:hidden}.trend-chart svg{display:block;width:100%;height:auto}.trend-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}.trend-legend span{display:flex;align-items:center;gap:6px}.trend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.footer{color:var(--muted);font-size:11px;text-align:center;margin-top:25px}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.dashboard-cards{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.wrap{padding:18px 13px 40px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button{flex:1}}
+@media(max-width:420px){.cards{gap:9px}.dashboard-cards{grid-template-columns:1fr}.metric{padding:13px}.metric .value{font-size:21px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+.list-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.list-tools input,.list-tools select{border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;background:#fff;min-width:0;flex:1}.editing-banner{background:#fff7e6;border:1px solid #f3d69a;padding:10px;border-radius:10px;margin:0 0 12px;font-size:13px}.mobile-nav{display:none}
+@media(max-width:600px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}.wrap{padding:14px 12px calc(92px + env(safe-area-inset-bottom))}.top{gap:10px;margin-bottom:12px}.brand{font-size:20px}.actions{display:grid;grid-template-columns:1fr 1fr}.monthbar{margin:12px 0;gap:8px;flex-wrap:wrap}.monthbar input{flex:1;min-width:130px}.dashboard-cards{grid-template-columns:1fr 1fr;gap:9px}.dashboard-cards .metric{min-height:118px;padding:12px}.metric .label{font-size:11px}.metric .value{font-size:20px}.tabs{display:none}.panel{padding:15px;border-radius:14px}.layout{gap:12px}.formgrid{grid-template-columns:1fr 1fr}.field input,.field select{min-height:44px}.mobile-nav{display:flex;position:fixed;z-index:20;left:0;right:0;bottom:0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);justify-content:space-around}.mobile-nav button{background:transparent;color:var(--muted);padding:7px 4px;border-radius:9px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;min-width:0;flex:1}.mobile-nav button.active{color:#315efb;background:transparent}
+.mobile-nav button{box-shadow:none;border-radius:0;min-height:52px;position:relative;gap:4px;font-size:10px;font-weight:600;letter-spacing:.1px}
+.mobile-nav button.active:before{content:"";position:absolute;top:-8px;left:28%;right:28%;height:3px;border-radius:0 0 4px 4px;background:#315efb}
+.mobile-nav .navico{width:25px;height:25px;display:grid;place-items:center;font-size:20px;font-weight:400}
+.mobile-nav button.active .navico{color:#315efb}
+.mobile-nav{padding-top:10px;background:rgba(255,255,255,.97);box-shadow:0 -5px 24px rgba(20,39,69,.06)}.mobile-nav .navico{font-size:18px;line-height:1.2}.tablewrap table{min-width:620px}.trend-chart{overflow-x:auto}.trend-chart svg{min-width:700px}}
+@media(max-width:380px){.dashboard-cards .metric .value{font-size:18px}.formgrid{grid-template-columns:1fr}}
+
+/* Premium refresh */
+:root{--bg:#f3f6fa;--card:#fff;--ink:#172538;--muted:#7b8797;--line:#e5eaf1;--blue:#315efb;--blue2:#edf2ff;--navy:#142f55;--green:#169b78;--shadow:0 12px 32px rgba(18,39,69,.07)}
+body{background:linear-gradient(180deg,#edf2f8 0,#f6f8fb 260px);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Arial,sans-serif}
+.brand{font-size:23px;letter-spacing:-.7px}.brand small{letter-spacing:1.2px;font-size:10px}
+.card,.panel{border:1px solid rgba(226,232,240,.9);border-radius:20px;box-shadow:0 10px 30px rgba(20,47,85,.055)}
+.dashboard-cards .metric:first-child{background:linear-gradient(135deg,#142f55 0%,#234b7d 100%);color:#fff;border:0;position:relative;overflow:hidden}
+.dashboard-cards .metric:first-child:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.055);right:-55px;top:-75px}
+.dashboard-cards .metric:first-child .label,.dashboard-cards .metric:first-child .sub{color:rgba(255,255,255,.72)}
+.dashboard-cards .metric:first-child .progress{background:rgba(255,255,255,.18)}
+.dashboard-cards .metric:first-child .progress span{background:#55d6b0!important}
+.dashboard-cards .metric:nth-child(2){background:linear-gradient(135deg,#fff 0%,#f2f6fb 100%)}
+button,.btn{border-radius:12px;min-height:42px;box-shadow:0 3px 8px rgba(49,94,251,.12)}
+button.secondary,button.ghost{box-shadow:none}
+.panel{padding:22px}.panel h2{font-size:17px;letter-spacing:-.2px}
+.field{min-width:0}.field label{line-height:1.35;overflow-wrap:anywhere}
+.field input,.field select,.field textarea{min-width:0;min-height:48px;border-radius:12px;background:#fbfcfe}
+#entryForm .formgrid{grid-template-columns:minmax(0,1fr)}
+#entryForm .field.full{grid-column:auto}
+.radioLine{display:grid;grid-template-columns:1fr;gap:10px}
+.radioLine label{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#fbfcfe;line-height:1.35;min-height:48px}
+.radioLine input[type=radio]{appearance:auto!important;-webkit-appearance:radio!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;flex:0 0 18px;margin:0 2px 0 0;padding:0;border:initial;box-shadow:none;accent-color:var(--blue)}
+.list-tools input,.list-tools select{border-radius:12px;min-height:44px}
+.budget-disclosure{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:#f9fbfd;overflow:hidden}
+.budget-disclosure summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px;cursor:pointer}
+.budget-disclosure summary::-webkit-details-marker{display:none}
+.budget-disclosure summary small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.disclosure-chevron{font-size:22px;color:var(--muted);transition:transform .2s}
+.budget-disclosure[open] .disclosure-chevron{transform:rotate(180deg)}
+.disclosure-body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.category-budget-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.category-budget-grid .field label{font-size:11px;min-height:30px}
+.category-budget-grid input{min-height:42px}
+.tabs{gap:8px}.tab{border-radius:10px 10px 0 0}
+.mobile-nav{box-shadow:0 -8px 28px rgba(20,47,85,.07)}
+@media(max-width:600px){
+ .dashboard-cards{grid-template-columns:1fr 1fr}
+ .dashboard-cards .metric{min-height:132px;padding:15px}
+ .dashboard-cards .metric .value{font-size:20px}
+ .panel{padding:16px;border-radius:17px}
+ #entryForm .formgrid{grid-template-columns:minmax(0,1fr)}
+ .category-budget-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">My Ledger <small>PERSONAL BUDGET · SHARED EXPENSES · SGD</small></div>
+    <div class="actions">
+      <button class="secondary" id="exportBtn">Export Backup</button>
+      <button class="ghost" id="importBtn">Import Backup</button>
+      <input id="importFile" type="file" accept=".json,application/json" class="hidden">
+    </div>
+  </header>
+
+  <div class="monthbar">
+    <strong>Month</strong>
+    <input type="month" id="month">
+    <span class="muted" style="font-size:12px">All amounts in SGD</span>
+  </div>
+
+  <section class="cards dashboard-cards">
+    <div class="card metric"><div class="label">Personal Spend / Monthly Budget</div><div class="value" id="personalTotal">S$0.00</div><div class="sub" id="budgetSub">Budget S$1,500 · Remaining S$1,500</div><div class="progress"><span id="budgetBar"></span></div></div>
+    <div class="card metric"><div class="label">Daily Spending Pace</div><div class="value" id="paceStatus">On track</div><div class="sub" id="paceSub">Based on the variable budget, excluding fixed expenses</div></div>
+  </section>
+
+  <nav class="tabs">
+    <div class="tab active" data-tab="add">Add Entry</div>
+    <div class="tab" data-tab="personal">Personal Ledger</div>
+    <div class="tab" data-tab="shared">Shared Ledger</div>
+    <div class="tab" data-tab="report">Monthly Insights</div>
+    <div class="tab" data-tab="settings">Settings</div>
+  </nav>
+
+  <section id="tab-add">
+    <div class="layout">
+      <div class="panel">
+        <h2>New Expense</h2><div id="editingBanner" class="editing-banner hidden">Editing transaction <button type="button" class="secondary" id="cancelEditBtn" style="float:right;padding:4px 8px">Cancel Edit</button></div><form id="entryForm">
+          <div class="formgrid">
+            <div class="field"><label>Date</label><input type="date" id="date" required></div>
+            <div class="field"><label>Amount (SGD)</label><input type="number" id="amount" min="0.01" step="0.01" placeholder="e.g. 10.00" required></div>
+            <div class="field"><label>Category</label><select id="category"></select></div>
+            <div class="field"><label>Description</label><input id="memo" placeholder="e.g. FairPrice groceries"></div>
+            <div class="field full"><label>Expense Type</label>
+              <div class="radioLine">
+                <label><input type="radio" name="kind" value="personal" checked> Personal (100% counts toward budget)</label>
+                <label><input type="radio" name="kind" value="shared"> Shared (your share counts toward budget)</label>
+              </div>
+            </div>
+            <div class="field"><label>Paid By</label><select id="payer"><option value="me">Me</option><option value="partner">Partner</option></select></div>
+            <div class="field" id="shareField"><label>Your Share (Shared Expenses Only)</label><select id="share"><option value="0.5">50% (Split Evenly)</option><option value="1">100% (I pay all)</option><option value="0">0% (Partner Pays All)</option><option value="custom">Custom Share</option></select></div>
+            <div class="field hidden" id="customShareWrap"><label>Your Share (%)</label><input type="number" id="customShare" min="0" max="100" value="50"></div>
+          </div>
+          <div class="preview" id="preview">Personal budget impact: S$0.00 · Shared ledger: S$0.00</div>
+          <p class="hint">Personal expenses count in full toward your S$1,500 variable budget. Shared expenses are recorded at full value in the shared ledger, while only your share counts toward your variable budget. Rent, utilities and personal insurance are listed separately.</p>
+          <div style="display:flex;gap:8px;margin-top:15px"><button type="submit">Save Expense</button><button type="reset" class="secondary">Clear</button></div>
+        </form>
+      </div>
+      <aside class="panel">
+        <h2>Your Budget Rules</h2>
+        <div class="summarylist">
+          <div class="sumrow"><span>Monthly Variable Budget</span><strong id="settingBudgetLabel">S$1,500 / month</strong></div>
+          <div class="sumrow"><span>Your Rent Share</span><strong>S$1,600 / month</strong></div>
+          <div class="sumrow"><span>Your Utilities Share</span><strong>S$100 / month</strong></div>
+          <div class="sumrow"><span>Personal Insurance</span><strong>S$200 / month</strong></div>
+        </div>
+        <div class="note">The S$1,500 budget is for personal variable spending only. Rent and utilities are recorded in the Shared Ledger and excluded from your personal budget. Personal insurance is a separate fixed personal expense, excluded from the shared ledger and variable budget.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-personal" class="hidden">
+    <div class="panel">
+      <div class="sectionhead"><h2>Personal Ledger</h2><span class="pill">Variable personal spend, including your share of shared expenses</span></div><div class="list-tools"><input id="personalSearch" placeholder="Search description or category"><input id="personalFrom" type="date"><input id="personalTo" type="date"></div>
+      <div class="note" id="fixedPersonalNote">Fixed personal expense: insurance S$200/month (excluded from variable budget)</div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Budget Impact</th><th></th></tr></thead><tbody id="personalRows"></tbody></table></div>
+    </div>
+  </section>
+  <section id="tab-shared" class="hidden">
+    <div class="panel">
+      <div class="sectionhead"><h2>Shared Ledger</h2><span class="pill">Full transaction value</span></div><div class="list-tools"><input id="sharedSearch" placeholder="Search description or category"><select id="sharedPayerFilter"><option value="">All payers</option><option value="me">Paid by me</option><option value="partner">Paid by partner</option><option value="unknown">Unconfirmed</option></select><input id="sharedFrom" type="date"><input id="sharedTo" type="date"></div>
+      <div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Total Amount</th><th>Your Share</th><th>Paid By</th><th></th></tr></thead><tbody id="sharedRows"></tbody></table></div>
+    </div>
+  </section>
+  <section id="tab-report" class="hidden">
+    <div class="layout">
+      <div class="panel"><h2>Personal Budget Analysis</h2><h3 style="font-size:13px;margin:10px 0 6px">Spending by category</h3><div id="personalDonut" class="donutWrap"></div><div class="chartlist" id="personalChart"></div><div class="summarylist" id="personalBreakdown"></div><div class="note" id="budgetNote"></div></div>
+      <div class="panel"><h2>Shared Expense Analysis</h2><h3 style="font-size:13px;margin:10px 0 6px">Shared Spending by Category</h3><div id="sharedDonut" class="donutWrap"></div><div class="chartlist" id="sharedChart"></div><div class="summarylist" id="sharedBreakdown"></div><div class="note" id="settlement"></div></div>
+    </div>
+    <div class="panel trend-panel"><h2>Monthly Spending Trends</h2><p class="hint">Last 12 months. Personal variable spending reflects your actual share. Shared expense totals are shown separately.</p><div id="monthlyComparison" class="summarylist"></div><div id="monthlyTrend" class="trend-chart" aria-label="Monthly spending trend chart"></div><div class="trend-legend"><span><i class="trend-dot" style="background:#315efb"></i>Personal Variable Spend</span><span><i class="trend-dot" style="background:#13a078"></i>Shared Expense Total</span><span><i class="trend-dot" style="background:#f59e0b"></i>Your Share of Shared Expenses</span></div></div>
+    <div class="panel trend-panel"><h2>Category Budget Performance</h2><p class="hint">Only categories with a monthly cap are monitored. Shared expenses count according to your share.</p><div id="categoryBudgetReport"></div></div>
+  </section>
+  <section id="tab-settings" class="hidden">
+    <div class="panel" style="max-width:600px">
+      <h2>Budget & Fixed Expenses</h2>
+      <div class="formgrid">
+        <div class="field full"><label>Monthly Variable Budget (SGD, excluding fixed expenses)</label><input type="number" id="budgetInput" min="0" step="1" value="1500"></div>
+        <div class="field"><label>Total Rent / Month</label><input type="number" id="rentInput" value="3200" step=".01"></div>
+        <div class="field"><label>Total Utilities / Month</label><input type="number" id="utilitiesInput" value="200" step=".01"></div>
+        <div class="field"><label>Personal Insurance / Month</label><input type="number" id="insuranceInput" value="200" step=".01"></div>
+        <div class="field"><label>Default Shared Expense Split (%)</label><input type="number" id="defaultShareInput" value="50" min="0" max="100"></div>
+      </div>
+      <p class="hint">The S$1,500 budget tracks variable spending only. Rent and utilities are recorded in the Shared Ledger at their full amounts and your share; personal insurance is recorded separately. Changes to fixed amounts apply only to future auto-generated entries. Historical entries remain unchanged.</p>
+      <details class="budget-disclosure">
+        <summary><span><strong>Category Budget Limits</strong><small>Optional · Set monthly caps by category</small></span><span class="disclosure-chevron">⌄</span></summary>
+        <div class="disclosure-body">
+          <p class="hint">Categories without a limit will not trigger alerts. Category caps are allocations within your S$1,500 variable budget, not additional budget.</p>
+          <div id="categoryBudgetSettings" class="formgrid category-budget-grid"></div>
+          <div class="field" style="margin-top:12px"><label>Alert threshold (%)</label><input type="number" id="alertThreshold" min="1" max="100" value="80"></div>
+        </div>
+      </details>
+      <button type="button" id="saveSettings" style="margin-top:14px">Save Settings</button><span id="saveStatus" class="hint" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+  <div class="footer">iPhone: Open in Safari → Share → Add to Home Screen. Data is stored locally in this browser on this device. Export JSON backups regularly, especially before changing devices or clearing browser data.</div>
+</div><nav class="mobile-nav" aria-label="主要导航"><button data-mobile-tab="add" class="active"><span class="navico">＋</span><span>Add</span></button><button data-mobile-tab="personal"><span class="navico">▤</span><span>Personal</span></button><button data-mobile-tab="shared"><span class="navico">⇄</span><span>Shared</span></button><button data-mobile-tab="report"><span class="navico">▥</span><span>Insights</span></button><button data-mobile-tab="settings"><span class="navico">⚙</span><span>Settings</span></button></nav>
+<script>
+const KEY='rex_personal_ledger_v1';
+const categoryList=[
+ ['🏠','Housing','住房'],['🛡️','Insurance','保险'],['🍽️','Food & Dining','餐饮'],['🛒','Groceries','日常采购'],
+ ['🚗','Transportation','交通'],['🎮','Entertainment','娱乐'],['🛍️','Shopping','购物'],['🏥','Health','医疗健康'],
+ ['🏋️','Fitness','运动健身'],['🧴','Personal Care','个人护理'],['✈️','Travel','旅游'],['🎁','Social & Gifts','社交人情'],
+ ['📱','Subscriptions','订阅服务'],['🧾','Tax','税务'],['📦','Others','其他']
+]
+const categoryLabels=categoryList.map(x=>`${x[0]} ${x[2]}`);
+const categoryMap={
+ '⌂ Housing':'🏠 住房','✚ Insurance':'🛡️ 保险','♨ Food & Dining':'🍽️ 餐饮','▦ Groceries':'🛒 日常采购',
+ '↗ Transportation':'🚗 交通','◇ Entertainment':'🎮 娱乐','▣ Shopping':'🛍️ 购物','＋ Health':'🏥 医疗健康',
+ '✧ Fitness':'🏋️ 运动健身','○ Personal Care':'🧴 个人护理','✈ Travel':'✈️ 旅游','♡ Social & Gifts':'🎁 社交人情',
+ '▤ Subscriptions':'📱 订阅服务','▧ Tax':'🧾 税务','⋯ Others':'📦 其他',
+ '🏠 住房 Housing':'🏠 住房','🛡️ 保险 Insurance':'🛡️ 保险','🍽️ 餐饮 Food & Dining':'🍽️ 餐饮',
+ '🛒 日常采购 Groceries':'🛒 日常采购','🚗 交通 Transportation':'🚗 交通','🎮 娱乐 Entertainment':'🎮 娱乐',
+ '🛍️ 购物 Shopping':'🛍️ 购物','🏥 医疗健康 Health':'🏥 医疗健康','🏋️ 运动健身 Fitness':'🏋️ 运动健身',
+ '🧴 个人护理 Personal Care':'🧴 个人护理','✈️ 旅游 Travel':'✈️ 旅游','🎁 社交人情 Social & Gifts':'🎁 社交人情',
+ '📱 订阅服务 Subscriptions':'📱 订阅服务','🧾 税务 Tax':'🧾 税务','📦 其他 Others':'📦 其他',
+ '房租':'🏠 住房','水电网':'🏠 住房','个人保险':'🛡️ 保险','午餐':'🍽️ 餐饮','两人外食':'🍽️ 餐饮',
+ '超市买菜':'🛒 日常采购','交通':'🚗 交通','奶茶咖啡':'🍽️ 餐饮','个人购物':'🛍️ 购物',
+ '共同购物':'🛍️ 购物','健身娱乐':'🏋️ 运动健身','共同娱乐':'🎮 娱乐','其他个人消费':'📦 其他',
+ '其他共同消费':'📦 其他','其他固定共同支出':'🏠 住房','其他个人固定支出':'🛡️ 保险'
+};
+let state=load();let editingId=null;
+function load(){
+ let fallback={entries:[],settings:{budget:1500,rent:3200,utilities:200,insurance:200,share:50,categoryBudgets:{},alertThreshold:80},schemaVersion:4};
+ try{let d=JSON.parse(localStorage.getItem(KEY));if(!d||!Array.isArray(d.entries))return fallback;d.settings={...fallback.settings,...(d.settings||{})};d.settings.categoryBudgets=Object.fromEntries(Object.entries(d.settings.categoryBudgets||{}).map(([k,v])=>[categoryMap[k]||k,v]));d.settings.alertThreshold=Number(d.settings.alertThreshold)||80;
+  if((d.schemaVersion||1)<2){d.entries=d.entries.map(e=>{let x={...e};if(x.kind==='fixedshared')x.kind='shared';if(x.kind==='fixedpersonal')x.kind='personal';if(String(x.id||'').startsWith('auto-'))x.fixed=true;x.category=categoryMap[x.category]||x.category;if(!categoryLabels.includes(x.category))x.category='⋯ Others';return x});}if(Number(d.settings.budget)===3500)d.settings.budget=1500;if((d.schemaVersion||1)<4)d.schemaVersion=4;
+  d.entries=d.entries.map(e=>({...e,category:categoryMap[e.category]||({'⌂ Housing Housing':'⌂ Housing','✚ Insurance Insurance':'✚ Insurance','♨ Food & Dining Food & Dining':'♨ Food & Dining','▦ Groceries Groceries':'▦ Groceries','↗ Transportation Transportation':'↗ Transportation','◇ Entertainment Entertainment':'◇ Entertainment','▣ Shopping Shopping':'▣ Shopping','＋ Health Health':'＋ Health','✧ Fitness Fitness':'✧ Fitness','○ Personal Care Personal Care':'○ Personal Care','✈ Travel Travel':'✈ Travel','♡ Social & Gifts Social & Gifts':'♡ Social & Gifts','▤ Subscriptions Subscriptions':'▤ Subscriptions','▧ Tax Tax':'▧ Tax','⋯ Others Others':'⋯ Others'}[e.category]||e.category),payer:e.payer==='unknown'?'unknown':(e.payer==='joint'?'partner':(e.payer==='partner'?'partner':'me')),share:e.kind==='personal'?1:(Number.isFinite(Number(e.share))?Number(e.share):0.5),fixed:!!e.fixed||String(e.id||'').startsWith('auto-')}));return d;
+ }catch(e){return fallback}
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render();return true}catch(err){console.error('Ledger save failed:',err);alert('Save failed. Local storage may be blocked. Open the site in normal Safari mode and check your browser privacy settings.');return false}}
+function money(n){return 'S$'+Number(n||0).toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2})}
+
+const I18N={
+ 'My Ledger':'我的账本','Personal Budget':'个人预算','Shared Ledger':'共同账本','Insights':'分析','Settings':'设置','Add':'记账',
+ 'Add Entry':'添加记录','Quick Entry':'快速记账','Quick fill':'快速填入','Date':'日期','Amount (SGD)':'金额（SGD）',
+ 'Category':'消费类别','Description':'消费说明','Personal (100% counts toward budget)':'个人消费（全额计入预算）',
+ 'Shared (your share counts toward budget)':'共同消费（按承担比例计入预算）','Paid By':'付款人','Me':'我','Partner':'另一半',
+ 'Your share':'你的承担金额','Budget impact':'预算计入','Shared ledger':'共同账本','Save Expense':'保存记录',
+ 'Clear':'清空','Personal Budget Analysis':'个人预算分析','Spending by category':'消费类别占比',
+ 'Shared Expense Analysis':'共同开销分析','Shared Spending by Category':'共同消费类别占比',
+ 'Monthly Spending Trends':'月度消费趋势','Last 12 months. Personal variable spending reflects your actual share. Shared expense totals are shown separately.':'最近12个月。个人可变消费按你的实际承担金额计算；共同开销总额单独显示。',
+ 'Personal Variable Spend':'个人可变消费','Shared Expense Total':'共同开销总额','Your Share of Shared Expenses':'共同开销个人承担份额',
+ 'Category Budget Performance':'分类预算表现','Only categories with a monthly cap are monitored. Shared expenses count according to your share.':'仅监控设置了月度上限的类别；共同消费按你的承担比例计入。',
+ 'Budget & Fixed Expenses':'预算与固定支出','Monthly Variable Budget (SGD, excluding fixed expenses)':'每月可变预算（SGD，不含固定支出）',
+ 'Total Rent / Month':'每月房租总额','Total Utilities / Month':'每月水电网总额','Personal Insurance':'个人保险',
+ 'Default Shared Expense Split (%)':'默认共同消费分摊比例（%）','Category Budget Limits':'分类预算上限',
+ 'Optional · Set monthly caps by category':'可选 · 设置各类别月度上限','Alert threshold (%)':'预警阈值（%）',
+ 'Save Settings':'保存设置','No spending data yet.':'暂无消费记录。','Total SGD':'总计 SGD',
+ 'No category limits set. Open Settings to add monthly caps.':'尚未设置分类上限。可在设置中添加。',
+ 'No limit':'不设上限','Housing':'住房','Insurance':'保险','Food & Dining':'餐饮','Groceries':'日常采购','Transportation':'交通','Entertainment':'娱乐','Shopping':'购物','Health':'医疗健康','Fitness':'运动健身','Personal Care':'个人护理','Travel':'旅游','Social & Gifts':'社交人情','Subscriptions':'订阅服务','Tax':'税务','Others':'其他','All payers':'所有付款人','Paid by me':'我付款','Paid by partner':'另一半付款',
+ 'Personal':'个人','Shared':'共同','Housing':'住房','Insurance':'保险','Food & Dining':'餐饮','Groceries':'日常采购',
+ 'Transportation':'交通','Entertainment':'娱乐','Shopping':'购物','Health':'医疗健康','Fitness':'运动健身',
+ 'Personal Care':'个人护理','Travel':'旅游','Social & Gifts':'社交人情','Subscriptions':'订阅服务','Tax':'税务','Others':'其他',
+ 'No records yet.':'暂无记录。','Search transactions':'搜索记录','Search':'搜索','Export Backup':'导出备份',
+ 'Import Backup':'导入备份','Monthly rent':'每月房租','Monthly utilities':'每月水电网','Monthly personal insurance':'每月个人保险',
+ 'Personal expenses count at 100%':'个人消费按100%计入','All':'全部','Edit':'编辑','Delete':'删除',
+ 'Save':'保存','Cancel':'取消','From':'开始日期','To':'结束日期','Month':'月份',
+ 'Fixed personal expenses:':'个人固定支出：','excluded from the variable budget.':'不计入可变预算。',
+ 'Rent and utilities are recorded separately in the Shared Ledger.':'房租和水电网在共同账本中单独记录。',
+ 'Expected':'预计','Actual':'实际','days elapsed':'天已过','Variable budget':'可变预算',
+ 'Over budget':'超出预算','Near limit':'接近上限','On track':'正常','Over by':'超出',
+ 'iPhone: Open in Safari → Share → Add to Home Screen. Data is stored locally in this browser on this device. Export JSON backups regularly, especially before changing devices or clearing browser data.':'iPhone：在 Safari 中打开 → 分享 → 添加到主屏幕。数据仅保存在本设备当前浏览器中。建议定期导出 JSON 备份，尤其是在更换设备或清除浏览器数据前。',
+ 'Monthly Spending':'月度支出','Personal Budget':'个人预算','Shared Expenses':'共同开销',
+ 'All categories':'所有类别','All types':'所有类型','All dates':'所有日期'
+};
+const I18N_EN=Object.fromEntries(Object.entries(I18N).map(([en,zh])=>[zh,en]));
+let uiLanguage='zh';
+function translateText(text,dict){
+ let out=text;
+ for(const [from,to] of Object.entries(dict).sort((a,b)=>b[0].length-a[0].length)) out=out.split(from).join(to);
+ return out;
+}
+function applyLanguage(){
+ const dict=I18N;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{if(n.parentElement&&['SCRIPT','STYLE'].includes(n.parentElement.tagName))return;n.nodeValue=translateText(n.nodeValue,dict)});
+ document.querySelectorAll('input[placeholder],button[aria-label],nav[aria-label],div[aria-label]').forEach(el=>{
+  ['placeholder','aria-label'].forEach(a=>{if(el.hasAttribute(a))el.setAttribute(a,translateText(el.getAttribute(a),dict))});
+ });
+ 
+ document.documentElement.lang=uiLanguage==='zh'?'zh-CN':'en';
+}
+
+function localISODate(){const d=new Date();const y=d.getFullYear();const m=String(d.getMonth()+1).padStart(2,'0');const day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
+function currentMonth(){return document.getElementById('month').value}
+function monthEntries(){return state.entries.filter(x=>x.date&&x.date.slice(0,7)===currentMonth())}
+function kind(){return document.querySelector('input[name="kind"]:checked').value}
+function sharePct(){let v=document.getElementById('share').value;return v==='custom'?Math.max(0,Math.min(100,Number(document.getElementById('customShare').value)||0))/100:Number(v)}
+function setCategories(){let sel=document.getElementById('category'),old=sel.value;sel.innerHTML=categoryList.map(x=>`<option value="${x[0]} ${x[2]}">${x[0]} ${x[2]}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old}
+function personalAmount(e){if(e.fixed)return 0;return e.kind==='personal'?Number(e.amount):Number(e.amount)*Number(e.share||0)}
+function calcPreview(){let a=Number(document.getElementById('amount').value)||0,k=kind(),s=k==='personal'?1:sharePct(),personal=k==='personal'?a:a*s,shared=k==='shared'?a:0;document.getElementById('preview').textContent=k==='personal'?`Budget Impact：${money(a)} · Personal expenses count at 100%`:`Budget impact: ${money(personal)} · Shared ledger: ${money(shared)} · Your share: ${money(shared*s)}`;document.getElementById('shareField').classList.toggle('hidden',k==='personal');document.getElementById('customShareWrap').classList.toggle('hidden',k==='personal'||document.getElementById('share').value!=='custom')}
+function addFixedForMonth(){
+ const m=currentMonth();if(!m)return;
+ const share=0.5;
+ const defaults=[
+  {date:m+'-01',amount:Number(state.settings.rent),category:'⌂ Housing',memo:'Monthly rent',kind:'shared',share,payer:'unknown',id:'auto-rent-'+m,fixed:true},
+  {date:m+'-01',amount:Number(state.settings.utilities),category:'⌂ Housing',memo:'Monthly utilities',kind:'shared',share,payer:'unknown',id:'auto-utilities-'+m,fixed:true},
+  {date:m+'-01',amount:Number(state.settings.insurance),category:'✚ Insurance',memo:'Monthly personal insurance',kind:'personal',share:1,payer:'me',id:'auto-insurance-'+m,fixed:true}
+ ];
+ let changed=false;defaults.forEach(x=>{const old=state.entries.find(e=>e.id===x.id);if(!old){state.entries.push(x);changed=true}else if(x.id.startsWith('auto-rent-')||x.id.startsWith('auto-utilities-')){if(old.payer==='me'||old.payer==='partner'||old.payer==='joint'){old.payer='unknown';changed=true}if(old.kind!=='shared'){old.kind='shared';changed=true}}else if(x.id.startsWith('auto-insurance-')){if(old.kind!=='personal'){old.kind='personal';changed=true}if(old.share!==1){old.share=1;changed=true}}});if(changed)localStorage.setItem(KEY,JSON.stringify(state));
+}
+function renderDonut(targetId, rows, total){
+ const el=document.getElementById(targetId);if(!rows.length||total<=0){el.innerHTML='<div class="chartempty">No spending data yet.</div>';return}
+ const colors=['#315efb','#13a078','#f59e0b','#e45b76','#8b5cf6','#0891b2','#84a31a','#d97706','#64748b','#ec4899','#0d9488','#a855f7','#2563eb','#ca8a04','#64748b'];
+ let cursor=0;const stops=rows.map(([k,v],i)=>{const start=cursor;cursor+=v/total*100;return `${colors[i%colors.length]} ${start}% ${cursor}%`}).join(',');
+ el.innerHTML=`<div class="donut" style="background:conic-gradient(${stops})"><div class="donutCenter">${money(total)}<small>Total SGD</small></div></div><div class="legend">${rows.map(([k,v],i)=>`<div class="legendrow"><span class="legendname">${colors[i%colors.length]?'●':''} ${esc(k)}</span><strong>${Math.round(v/total*100)}% · ${money(v)}</strong></div>`).join('')}</div>`;
+}
+
+function categoryBudgetInputs(){
+ const host=document.getElementById('categoryBudgetSettings');if(!host)return;
+ host.innerHTML=categoryList.map(c=>{const key=`${c[0]} ${c[2]}`,v=state.settings.categoryBudgets?.[key];return `<div class="field"><label>${esc(c[2])} (SGD / month)</label><input class="category-budget-input" data-category="${esc(key)}" type="number" min="0" step=".01" placeholder="No limit" value="${v==null?'':Number(v)}"></div>`}).join('');
+ const threshold=document.getElementById('alertThreshold');if(threshold)threshold.value=state.settings.alertThreshold||80;
+}
+function categorySpendForMonth(category){
+ return monthEntries().filter(e=>!e.fixed&&e.category===category).reduce((sum,e)=>sum+personalAmount(e),0);
+}
+function renderCategoryBudgets(){
+ const host=document.getElementById('categoryBudgetReport');if(!host)return;
+ const budgets=state.settings.categoryBudgets||{};
+ const rows=Object.entries(budgets).filter(([k,v])=>Number(v)>0).map(([k,v])=>({category:k,budget:Number(v),spent:categorySpendForMonth(k)})).sort((a,b)=>b.spent/b.budget-a.spent/b.budget);
+ if(!rows.length){host.innerHTML='<div class="chartempty">No category limits set. Open Settings to add monthly caps.</div>';return}
+ const threshold=Number(state.settings.alertThreshold)||80;
+ host.innerHTML=rows.map(r=>{const pct=r.spent/r.budget*100,over=pct>=100,warning=pct>=threshold;return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="sectionhead"><strong>${esc(r.category)}</strong><span class="${over?'red':warning?'':'green'}">${money(r.spent)} / ${money(r.budget)} · ${pct.toFixed(0)}% ${over?'Over budget':warning?'Near limit':'On track'}</span></div><div class="progress"><span style="width:${Math.min(100,pct)}%;background:${over?'var(--red)':warning?'var(--amber)':'var(--blue)'}"></span></div>${over?`<div class="hint red">Over by ${money(r.spent-r.budget)}</div>`:warning?'<div class="hint">Alert threshold reached. Keep an eye on further spending.</div>':''}</div>`}).join('');
+}
+function renderMonthlyComparison(months,personalValues,sharedValues){
+ const host=document.getElementById('monthlyComparison');if(!host)return;
+ if(months.length<2){host.innerHTML='';return}
+ const a=personalValues.at(-1)||0,b=personalValues.at(-2)||0,diff=a-b,pct=b?diff/b*100:(a?100:0);
+ const s1=sharedValues.at(-1)||0,s0=sharedValues.at(-2)||0,sd=s1-s0,sp=s0?sd/s0*100:(s1?100:0);
+ const fmt=(v,p)=>`${v>0?'+':''}${money(v)} (${p>0?'+':''}${p.toFixed(1)}%)`;
+ host.innerHTML=`<div class="sumrow"><span>Personal Variable Spend · ${months.at(-1)} 对比 ${months.at(-2)}</span><strong class="${diff>0?'red':'green'}">${fmt(diff,pct)}</strong></div><div class="sumrow"><span>Shared expense total · ${months.at(-1)} 对比 ${months.at(-2)}</span><strong>${fmt(sd,sp)}</strong></div>`;
+}
+function renderMonthlyTrend(){
+ const host=document.getElementById('monthlyTrend');if(!host)return;
+ const selected=currentMonth();if(!selected){host.innerHTML='<div class="chartempty">Please select a month</div>';return}
+ const [y,m]=selected.split('-').map(Number),months=[];
+ for(let i=11;i>=0;i--){const d=new Date(y,m-1-i,1);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}
+ const personalValues=months.map(mon=>state.entries.filter(e=>e.date&&e.date.slice(0,7)===mon&&!e.fixed).reduce((a,e)=>a+personalAmount(e),0));
+ const sharedValues=months.map(mon=>state.entries.filter(e=>e.date&&e.date.slice(0,7)===mon&&e.kind==='shared').reduce((a,e)=>a+Number(e.amount||0),0));
+ const sharedShareValues=months.map(mon=>state.entries.filter(e=>e.date&&e.date.slice(0,7)===mon&&e.kind==='shared').reduce((a,e)=>a+Number(e.amount||0)*Number(e.share||0),0));
+ renderMonthlyComparison(months,personalValues,sharedValues);
+ const series=[
+  {name:'Personal Variable Spend',color:'#315efb',values:personalValues},
+  {name:'Shared Expense Total',color:'#13a078',values:sharedValues},
+  {name:'Your Share of Shared Expenses',color:'#f59e0b',values:sharedShareValues}
+ ];
+ const W=900,H=270,L=66,R=18,T=18,B=42,plotW=W-L-R,plotH=H-T-B,maxVal=Math.max(100,...series.flatMap(s=>s.values));
+ const niceMax=Math.ceil(maxVal/100)*100||100;
+ const x=i=>L+(months.length===1?plotW/2:i*plotW/(months.length-1)), yy=v=>T+plotH-(v/niceMax)*plotH;
+ let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12-month spending trend">`;
+ for(let i=0;i<=4;i++){const val=niceMax*i/4, gy=yy(val);svg+=`<line x1="${L}" y1="${gy}" x2="${W-R}" y2="${gy}" stroke="#e8edf3" stroke-width="1"/><text x="${L-10}" y="${gy+4}" text-anchor="end" fill="#718096" font-size="11">${Math.round(val).toLocaleString('en-SG')}</text>`}
+ months.forEach((mon,i)=>{svg+=`<text x="${x(i)}" y="${H-14}" text-anchor="middle" fill="#718096" font-size="11">${mon.slice(2)}</text>`});
+ series.forEach(s=>{const pts=s.values.map((v,i)=>`${x(i)},${yy(v)}`).join(' ');svg+=`<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;s.values.forEach((v,i)=>{svg+=`<circle cx="${x(i)}" cy="${yy(v)}" r="4" fill="${s.color}" stroke="#fff" stroke-width="2"><title>My Ledger · SGD</title></circle>`})});
+ svg+='</svg>';host.innerHTML=svg;
+}
+function render(){
+ let es=monthEntries(),budget=Number(state.settings.budget),variableEntries=es.filter(e=>!e.fixed),personal=variableEntries.reduce((sum,e)=>sum+personalAmount(e),0),shared=es.filter(e=>e.kind==='shared'),sharedVariable=shared.filter(e=>!e.fixed),sharedTotal=shared.reduce((sum,e)=>sum+Number(e.amount),0),sharedShare=shared.reduce((sum,e)=>sum+Number(e.amount)*Number(e.share||0),0),fixedShared=shared.filter(e=>e.fixed),fixedPersonal=es.filter(e=>e.fixed&&e.kind==='personal');
+ document.getElementById('personalTotal').textContent=money(personal);document.getElementById('budgetSub').textContent=`Variable budget ${money(budget)} · ${personal>budget?'Over by '+money(personal-budget):'Remaining '+money(budget-personal)}`;document.getElementById('budgetBar').style.width=Math.min(100,budget?personal/budget*100:0)+'%';document.getElementById('budgetBar').style.background=personal>budget?'var(--red)':'var(--blue)';
+
+ const [yy,mm]=currentMonth().split('-').map(Number),days=new Date(yy,mm,0).getDate(),today=new Date(),isCurrent=yy===today.getFullYear()&&mm===today.getMonth()+1,isPast=new Date(yy,mm,0)<new Date(today.getFullYear(),today.getMonth(),1),elapsed=isCurrent?today.getDate():(isPast?days:0),variableBudget=budget,variableSpent=personal,expected=days?variableBudget*elapsed/days:0;const paceDiff=variableSpent-expected;document.getElementById('paceStatus').textContent=elapsed===0?'Not started':(paceDiff>1?'Above average':(paceDiff< -1?'Below average':'On pace'));document.getElementById('paceStatus').className='value '+(elapsed&&paceDiff>1?'red':'green');document.getElementById('paceSub').textContent=elapsed?`可变预算 ${money(variableBudget)} · Elapsed ${elapsed}/${days} days · Expected pace ${money(expected)} · Actual variable spend ${money(variableSpent)}`:'Selected month has not started';
+ const f=listFilters();const pRows=variableEntries.filter(e=>f.match(e,f.ps,f.pf,f.pt)).slice().sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('fixedPersonalNote').textContent=`Fixed personal expenses: Insurance ${money(Number(state.settings.insurance))}/month (fixed entries this month: ${money(fixedPersonal.reduce((a,e)=>a+Number(e.amount),0))}), excluded from the variable budget. Rent and utilities are recorded separately in the Shared Ledger.`;document.getElementById('personalRows').innerHTML=pRows.length?pRows.map(e=>`<tr><td>${e.date}</td><td>${esc(e.category)}</td><td>${esc(e.memo)}${e.fixed?' <span class="pill">Fixed</span>':''}</td><td class="amount">${money(personalAmount(e))}</td><td><button class="secondary" onclick="editEntry('${e.id}')">Edit</button> <button class="danger" onclick="delEntry('${e.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No expenses recorded this month.</td></tr>';
+ const sharedFiltered=shared.filter(e=>f.match(e,f.ss,f.sf,f.st)&&(!f.sp||e.payer===f.sp));document.getElementById('sharedRows').innerHTML=sharedFiltered.length?sharedFiltered.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td>${e.date}</td><td>${esc(e.category)}</td><td>${esc(e.memo)}${e.fixed?' <span class="pill">Fixed</span>':''}</td><td class="amount">${money(e.amount)}</td><td class="amount">${money(e.amount*e.share)}</td><td>${e.payer==='partner'?'Partner':(e.payer==='unknown'?'Unconfirmed':'Me')}</td><td><button class="secondary" onclick="editEntry('${e.id}')">Edit</button> <button class="danger" onclick="delEntry('${e.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No shared expenses recorded this month.</td></tr>';
+ const pCats={};pRows.forEach(e=>{pCats[e.category]=(pCats[e.category]||0)+personalAmount(e)});const pSorted=Object.entries(pCats).sort((a,b)=>b[1]-a[1]),pMax=Math.max(0,...pSorted.map(x=>x[1]));renderDonut('personalDonut',pSorted,personal);document.getElementById('personalChart').innerHTML=pSorted.length?pSorted.map(([k,v])=>`<div class="chartrow"><span class="chartlabel">${esc(k)}</span><div class="charttrack"><div class="chartbar" style="width:${pMax?Math.max(1,v/pMax*100):0}%"></div></div><strong class="chartvalue">${money(v)}</strong></div>`).join(''):'<div class="chartempty">No spending data yet.</div>';document.getElementById('personalBreakdown').innerHTML=pSorted.length?pSorted.map(([k,v])=>`<div class="sumrow"><span>${esc(k)}</span><strong>${money(v)} · ${personal?Math.round(v/personal*100):0}%</strong></div>`).join(''):'<div class="empty">No data yet.</div>';
+ const sCats={};shared.forEach(e=>{sCats[e.category]=(sCats[e.category]||0)+e.amount});const sSorted=Object.entries(sCats).sort((a,b)=>b[1]-a[1]),sMax=Math.max(0,...sSorted.map(x=>x[1]));renderDonut('sharedDonut',sSorted,sharedTotal);document.getElementById('sharedChart').innerHTML=sSorted.length?sSorted.map(([k,v])=>`<div class="chartrow"><span class="chartlabel">${esc(k)}</span><div class="charttrack"><div class="chartbar" style="width:${sMax?Math.max(1,v/sMax*100):0}%"></div></div><strong class="chartvalue">${money(v)}</strong></div>`).join(''):'<div class="chartempty">No shared spending data yet.</div>';document.getElementById('sharedBreakdown').innerHTML=sSorted.length?sSorted.map(([k,v])=>`<div class="sumrow"><span>${esc(k)}</span><strong>${money(v)}</strong></div>`).join(''):'<div class="empty">No data yet.</div>';
+ document.getElementById('budgetNote').textContent=`本月Personal Variable Spend ${money(personal)} / ${money(budget)}。${personal>budget?'已超过预算 '+money(personal-budget):'Remaining budget '+money(budget-personal)}。Average daily variable budget: ${money(variableBudget/days)}；截至今daysExpected spend ${money(expected)}，Actual variable spend ${money(variableSpent)}，${paceDiff>1?'高于':(paceDiff< -1?'低于':'符合')}平均进度 ${money(Math.abs(paceDiff))}。Fixed支出另列：房租 ${money(state.settings.rent)}、水电网 ${money(state.settings.utilities)}、Personal Insurance ${money(state.settings.insurance)}，均Excluded from variable budget。`;
+ const knownPayerShared=shared.filter(e=>e.payer==='me'||e.payer==='partner'),unknownPayerCount=shared.length-knownPayerShared.length,mePaid=knownPayerShared.filter(e=>e.payer==='me').reduce((sum,e)=>sum+Number(e.amount),0),myOwe=shared.reduce((sum,e)=>sum+Number(e.amount)*Number(e.share||0),0),net=mePaid-myOwe;
+ document.getElementById('settlement').textContent=`Shared Expense Total ${money(sharedTotal)}；Your share ${money(myOwe)}。${unknownPayerCount?`另有 ${unknownPayerCount} 笔共同开销Paid ByUnconfirmed，暂不能准确计算最终结算。`:`按已记录Paid By计算：${net>=0?'Partner owes you ':'You owe Partner '}${money(Math.abs(net))}。`}`;
+ document.getElementById('settingBudgetLabel').textContent=money(budget)+'/月';renderMonthlyTrend();renderCategoryBudgets();
+  applyLanguage();
+}
+
+function switchTab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));['add','personal','shared','report','settings'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==name));document.querySelectorAll('.mobile-nav button').forEach(x=>x.classList.toggle('active',x.dataset.mobileTab===name));render()}
+function listFilters(){const v=id=>document.getElementById(id)?.value||'';const match=(e,q,f,t)=>{const h=(String(e.memo||'')+' '+String(e.category||'')).toLowerCase();return(!q||h.includes(q))&&(!f||e.date>=f)&&(!t||e.date<=t)};return{ps:v('personalSearch').trim().toLowerCase(),pf:v('personalFrom'),pt:v('personalTo'),ss:v('sharedSearch').trim().toLowerCase(),sf:v('sharedFrom'),st:v('sharedTo'),sp:v('sharedPayerFilter'),match}}
+function editEntry(id){const e=state.entries.find(x=>x.id===id);if(!e)return;if(e.fixed){alert('Fixed entries cannot be edited here. Update fixed amounts in Settings; changes apply to future months.');return}editingId=id;switchTab('add');document.getElementById('date').value=e.date;document.getElementById('amount').value=e.amount;document.getElementById('category').value=e.category;document.getElementById('memo').value=e.memo||'';document.querySelector(`input[name="kind"][value="${e.kind}"]`).checked=true;document.getElementById('payer').value=e.payer==='partner'?'partner':'me';if(e.kind==='shared'){const v=String(Number(e.share||.5));if([...document.getElementById('share').options].some(o=>o.value===v))document.getElementById('share').value=v;else{document.getElementById('share').value='custom';document.getElementById('customShare').value=Number(e.share||0)*100}}calcPreview();document.getElementById('editingBanner').classList.remove('hidden');document.querySelector('#entryForm button[type="submit"]').textContent='Save Changes'}
+function cancelEdit(){editingId=null;document.getElementById('entryForm').reset();document.getElementById('date').value=localISODate();document.getElementById('editingBanner').classList.add('hidden');document.querySelector('#entryForm button[type="submit"]').textContent='Save Expense';setCategories();calcPreview()}
+
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function delEntry(id){if(confirm('Delete this transaction?')){state.entries=state.entries.filter(e=>e.id!==id);persist()}}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));document.querySelectorAll('.mobile-nav button').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.mobileTab)));
+document.getElementById('cancelEditBtn').addEventListener('click',cancelEdit);['personalSearch','personalFrom','personalTo','sharedSearch','sharedPayerFilter','sharedFrom','sharedTo'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.querySelectorAll('input[name="kind"]').forEach(x=>x.addEventListener('change',calcPreview));
+['amount','share','customShare'].forEach(id=>document.getElementById(id).addEventListener('input',calcPreview));document.getElementById('share').addEventListener('change',calcPreview);
+document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();try{const k=kind(),a=Number(document.getElementById('amount').value),date=document.getElementById('date').value,s=k==='personal'?1:sharePct();if(!date){alert('Please select a valid date.');return}if(!Number.isFinite(a)||a<=0){alert('Please enter an amount greater than zero.');return}const entry={id:editingId||('e'+Date.now()+Math.random().toString(16).slice(2,6)),date,amount:a,category:document.getElementById('category').value,memo:document.getElementById('memo').value,kind:k,share:s,payer:document.getElementById('payer').value,fixed:false};let oldEntry=null;if(editingId){const ix=state.entries.findIndex(x=>x.id===editingId);if(ix<0){alert('Transaction not found.');return}oldEntry=state.entries[ix];state.entries[ix]=entry}else state.entries.push(entry);if(!persist()){if(editingId){const ix=state.entries.findIndex(x=>x.id===editingId);if(ix>=0)state.entries[ix]=oldEntry}else state.entries.pop();return}const wasEditing=!!editingId;cancelEdit();alert(wasEditing?'Expense updated!':'Expense saved!')}catch(err){console.error('Add expense failed:',err);alert('An error occurred while saving: '+(err&&err.message?err.message:'Unknown error'))}});
+document.getElementById('month').addEventListener('change',()=>{addFixedForMonth();render()});
+
+document.getElementById('saveSettings').addEventListener('click',()=>{const status=document.getElementById('saveStatus');try{const categoryBudgets={};document.querySelectorAll('.category-budget-input').forEach(input=>{const raw=input.value.trim();if(raw!==''){const n=Number(raw);if(!Number.isFinite(n)||n<0)throw new Error('Category limits must be zero or greater');categoryBudgets[input.dataset.category]=n}});const alertThreshold=Number(document.getElementById('alertThreshold').value);if(!Number.isFinite(alertThreshold)||alertThreshold<1||alertThreshold>100){alert('Alert threshold must be between 1% and 100%.');return}const values={budget:Number(document.getElementById('budgetInput').value),rent:Number(document.getElementById('rentInput').value),utilities:Number(document.getElementById('utilitiesInput').value),insurance:Number(document.getElementById('insuranceInput').value),share:Number(document.getElementById('defaultShareInput').value),categoryBudgets,alertThreshold};if([values.budget,values.rent,values.utilities,values.insurance,values.share].some(v=>!Number.isFinite(v)||v<0)||values.budget<=0||values.share>100){alert('Check your entries: budget must be above zero, amounts cannot be negative, and your share must be between 0 and 100%.');return}state.settings=values;if(!persist())return;status.textContent='✓ Settings saved';status.style.color='var(--green)';setTimeout(()=>{status.textContent=''},4000)}catch(err){console.error(err);status.textContent='Save failed. Please try again.';status.style.color='var(--red)';alert('Could not save settings. Please refresh and try again.')}});
+document.getElementById('exportBtn').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='my-ledger-backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)});
+document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.entries)||!d.settings)throw Error();if(!confirm('Importing will replace the ledger stored in this browser. Export a backup first. Continue?'))return;state=d;state.entries=state.entries.map(x=>({...x,kind:x.kind==='fixedshared'?'shared':x.kind==='fixedpersonal'?'personal':x.kind,category:categoryMap[x.category]||x.category,fixed:x.fixed||String(x.id||'').startsWith('auto-')}));state.schemaVersion=4;state.settings.categoryBudgets={...(state.settings.categoryBudgets||{})};persist();categoryBudgetInputs();alert('Ledger imported successfully.')}catch(err){alert('Invalid file format. Import cancelled.')}e.target.value=''});
+const now=new Date();document.getElementById('month').value=localISODate().slice(0,7);document.getElementById('date').value=localISODate();
+if(!localStorage.getItem(KEY)){localStorage.setItem(KEY,JSON.stringify(state))}else{state.schemaVersion=4;localStorage.setItem(KEY,JSON.stringify(state))}
+document.getElementById('budgetInput').value=state.settings.budget;document.getElementById('rentInput').value=state.settings.rent;document.getElementById('utilitiesInput').value=state.settings.utilities;document.getElementById('insuranceInput').value=state.settings.insurance;document.getElementById('defaultShareInput').value=state.settings.share;categoryBudgetInputs();
+setCategories();addFixedForMonth();calcPreview();render();
+</script>
+</body></html>
